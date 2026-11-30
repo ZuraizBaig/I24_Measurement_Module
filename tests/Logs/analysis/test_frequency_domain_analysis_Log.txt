@@ -1,0 +1,23 @@
+                                                                                                     python -m unittest discover -s tests\analysis -p "test_frequency_domain.py" -v
+test_calculate_psd (test_frequency_domain.TestFrequencyDomainFeatures.test_calculate_psd) ... ok
+test_frequency_range (test_frequency_domain.TestFrequencyDomainFeatures.test_frequency_range) ... ok
+test_frequency_std (test_frequency_domain.TestFrequencyDomainFeatures.test_frequency_std) ... ok
+test_frequency_variance (test_frequency_domain.TestFrequencyDomainFeatures.test_frequency_variance) ... ok
+test_invalid_frequency_range (test_frequency_domain.TestFrequencyDomainFeatures.test_invalid_frequency_range) ... ok
+test_invalid_nperseg (test_frequency_domain.TestFrequencyDomainFeatures.test_invalid_nperseg) ... ok
+test_invalid_percentile (test_frequency_domain.TestFrequencyDomainFeatures.test_invalid_percentile) ... ok
+test_invalid_sampling_rate (test_frequency_domain.TestFrequencyDomainFeatures.test_invalid_sampling_rate) ... ok
+test_invalid_signal (test_frequency_domain.TestFrequencyDomainFeatures.test_invalid_signal) ... ok
+test_invalid_spectrum (test_frequency_domain.TestFrequencyDomainFeatures.test_invalid_spectrum) ... ok
+test_mean_frequency (test_frequency_domain.TestFrequencyDomainFeatures.test_mean_frequency) ... ok
+test_median_frequency (test_frequency_domain.TestFrequencyDomainFeatures.test_median_frequency) ... ok
+test_peak_frequency (test_frequency_domain.TestFrequencyDomainFeatures.test_peak_frequency) ... ok
+test_spectral_edge_frequency (test_frequency_domain.TestFrequencyDomainFeatures.test_spectral_edge_frequency) ... ok
+test_spectral_entropy (test_frequency_domain.TestFrequencyDomainFeatures.test_spectral_entropy) ... ok
+test_total_power (test_frequency_domain.TestFrequencyDomainFeatures.test_total_power) ... ok
+test_unified_feature_extraction (test_frequency_domain.TestFrequencyDomainFeatures.test_unified_feature_extraction) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.016s
+
+OK

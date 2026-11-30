@@ -1,0 +1,733 @@
+
+I24 EMG MODULE
+GENERAL PYTHON TEST INSTRUCTIONS
+=================================
+
+PROJECT STRUCTURE
+=================
+
+I24_EMG_Module/
+│
+├── src/
+│   └── i24_emg/
+│       ├── acquisition/
+│       │   ├── __init__.py
+│       │   ├── backend.py
+│       │   ├── buffer.py
+│       │   ├── channel.py
+│       │   ├── config.py
+│       │   ├── i24_acquisition.py
+│       │   └── models.py
+│       │
+│       └── tools/
+│           ├── __init__.py
+│           └── emg_tools.py
+│
+├── tests/
+│   ├── test_i24_acquisition.py
+│   ├── test_emg_tools_record.py
+│   └── <future test scripts>
+│
+└── .venv/
+
+
+1. PROJECT ENVIRONMENT
+======================
+
+The project uses a Python virtual environment:
+
+.venv
+
+ScienceMode4 is required for communication with the I24.
+
+Current ScienceMode4 version:
+
+0.0.23
+
+The project uses a src layout.
+
+Therefore, the src directory must be available through PYTHONPATH when
+running test scripts directly.
+
+
+2. OPENING THE PROJECT
+======================
+
+Open PowerShell.
+
+Navigate to the project root:
+
+cd "PATH\TO\I24_EMG_Module"
+
+Example:
+
+cd "C:\Users\<USER>\...\I24_EMG_Module"
+
+
+3. ACTIVATE THE VIRTUAL ENVIRONMENT
+====================================
+
+Run:
+
+.\.venv\Scripts\Activate.ps1
+
+After activation, the terminal should use the Python installation from:
+
+.venv
+
+
+4. SET PYTHONPATH
+=================
+
+From the PROJECT ROOT run:
+
+$env:PYTHONPATH="$PWD\src"
+
+This allows Python to find the package:
+
+i24_emg
+
+
+5. RUNNING PYTHON TEST SCRIPTS
+==============================
+
+All test scripts are normally stored in:
+
+tests\
+
+Test scripts should normally be executed from the PROJECT ROOT.
+
+General command:
+
+python tests\<TEST_SCRIPT>.py COM5
+
+Example:
+
+python tests\test_i24_acquisition.py COM5
+
+Another example:
+
+python tests\test_emg_tools_record.py COM5
+
+The COM port is passed as the first command-line argument.
+
+If the I24 uses another COM port, replace COM5.
+
+Example:
+
+python tests\test_emg_tools_record.py COM7
+
+
+6. COMPLETE SETUP FOR ANY TEST SCRIPT
+======================================
+
+From a new PowerShell window:
+
+cd "PATH\TO\I24_EMG_Module"
+
+.\.venv\Scripts\Activate.ps1
+
+$env:PYTHONPATH="$PWD\src"
+
+Then run the desired test:
+
+python tests\<TEST_SCRIPT>.py COM5
+
+
+7. RUNNING FROM THE TESTS DIRECTORY
+===================================
+
+It is recommended to remain in the PROJECT ROOT.
+
+If you enter:
+
+cd tests
+
+then PYTHONPATH must point to the src directory one level above:
+
+$env:PYTHONPATH="$PWD\..\src"
+
+The test can then be executed without the tests\ prefix:
+
+python test_emg_tools_record.py COM5
+
+Recommended approach:
+
+Remain in the PROJECT ROOT.
+
+Use:
+
+$env:PYTHONPATH="$PWD\src"
+
+python tests\<TEST_SCRIPT>.py COM5
+
+
+8. I24 HARDWARE
+===============
+
+Current I24 hardware connection:
+
+COM5
+
+The COM port can be different on another computer.
+
+If the device is not connected to COM5, check Windows Device Manager
+and use the correct COM port.
+
+Example:
+
+python tests\test_i24_acquisition.py COM7
+
+
+9. I24-SPECIFIC EMG CHANNEL MAPPING
+===================================
+
+This library is specifically designed for the HASOMED I24.
+
+The current hard-coded EMG mapping is:
+
+Packet/channel index 2 -> EMG1
+
+Packet/channel index 3 -> EMG2
+
+Only these two packet positions are exposed as EMG channels by the
+I24 acquisition layer.
+
+The library does not use the live packet signal_type field to determine
+the EMG channel because the observed I24 firmware reported UNUSED for
+that field.
+
+The application-level signal names are:
+
+EMG_1
+
+EMG_2
+
+
+10. CURRENT I24 CONFIGURATION
+=============================
+
+Current observed hardware configuration:
+
+Signals:
+
+BI
+EMG_1
+EMG_2
+BREATHING
+
+ADS129x output data rate:
+
+HR_MODE_4_KSPS__LP_MODE_2_KSPS
+
+Power mode:
+
+HIGH_RESOLUTION
+
+Current sampling rate:
+
+4000 Hz
+
+
+11. I24 ACQUISITION DATA FLOW
+=============================
+
+The general data flow is:
+
+I24 hardware
+    |
+    v
+ScienceMode4
+    |
+    v
+DeviceI24
+    |
+    v
+Dyscom layer
+    |
+    v
+DyscomBackend
+    |
+    v
+I24Acquisition
+    |
+    v
+EMGFrame
+    |
+    v
+I24EMGTools
+    |
+    +---- record()
+    |
+    +---- save_csv()
+    |
+    +---- record_and_save_csv()
+    |
+    +---- plot()
+
+
+12. I24ACQUISITION
+==================
+
+I24Acquisition is the main acquisition interface.
+
+It is responsible for:
+
+- initializing the I24
+- starting acquisition
+- stopping acquisition
+- reading live packets
+- converting packets into EMGFrame objects
+- exposing the I24 sampling information
+- maintaining the EMG buffer
+
+The acquisition layer converts the I24 packet positions into application
+level EMG channels.
+
+Mapping:
+
+packet 2 -> EMG_1
+
+packet 3 -> EMG_2
+
+
+13. EMG FRAME
+=============
+
+read_frame() reads one live packet from the I24.
+
+The packet is converted into an EMGFrame.
+
+An EMGFrame contains the samples for the EMG channels exposed by the
+I24 acquisition layer.
+
+Current frame:
+
+EMG_1
+EMG_2
+
+A frame represents one acquisition unit returned by the live data
+interface.
+
+It is not an entire recording.
+
+
+14. I24 EMG TOOLS
+=================
+
+I24EMGTools provides higher-level functionality on top of
+I24Acquisition.
+
+Current functions:
+
+record()
+plot()
+save_csv()
+record_and_save_csv()
+
+
+15. RECORD()
+============
+
+record() acquires EMG data and returns it directly to Python.
+
+It does NOT save a file.
+
+Supported channel selections:
+
+record(channel="EMG1")
+
+record(channel="EMG2")
+
+record(channel="both")
+
+Example:
+
+data = await tools.record(
+    duration=5,
+    channel="both",
+)
+
+Returned data has the general structure:
+
+{
+    "time": [...],
+    "EMG1": [...],
+    "EMG2": [...]
+}
+
+Only the requested channels are included.
+
+Examples:
+
+channel="EMG1"
+
+returns:
+
+time
+EMG1
+
+channel="EMG2"
+
+returns:
+
+time
+EMG2
+
+channel="both"
+
+returns:
+
+time
+EMG1
+EMG2
+
+
+16. SAVE_CSV()
+==============
+
+save_csv() performs the acquisition internally and saves the acquired
+data directly to a CSV file.
+
+It is NOT necessary to call record() first.
+
+Example:
+
+await tools.save_csv(
+    duration=5,
+    filename="recording.csv",
+    channel="both",
+)
+
+Supported modes:
+
+channel="EMG1"
+
+CSV columns:
+
+time_seconds
+EMG_1
+
+channel="EMG2"
+
+CSV columns:
+
+time_seconds
+EMG_2
+
+channel="both"
+
+CSV columns:
+
+time_seconds
+EMG_1
+EMG_2
+
+save_csv() returns the Path of the created CSV file.
+
+
+17. RECORD_AND_SAVE_CSV()
+=========================
+
+record_and_save_csv() performs one acquisition and does two things:
+
+1. Saves the recording to CSV.
+2. Returns the acquired data to Python.
+
+Example:
+
+data = await tools.record_and_save_csv(
+    duration=5,
+    filename="recording.csv",
+    channel="both",
+)
+
+This function is useful when the caller needs both:
+
+- a CSV file
+- the recorded data in memory
+
+It should not be followed by another call to record() unless a second
+recording is intentionally required.
+
+
+18. PLOT()
+==========
+
+plot() records the requested EMG signal and then plots the acquired
+data.
+
+Example:
+
+await tools.plot(
+    duration=5,
+    channel="both",
+)
+
+Supported modes:
+
+EMG1
+EMG2
+both
+
+The current implementation performs the recording first and displays
+the plot after the recording has completed.
+
+It is therefore a post-acquisition plot rather than a real-time
+streaming plot.
+
+
+19. TESTING TOOLS
+=================
+
+Each tool should be tested independently.
+
+Tests should normally verify all supported channel modes.
+
+For example:
+
+record():
+
+1. EMG1
+2. EMG2
+3. both
+
+save_csv():
+
+1. EMG1
+2. EMG2
+3. both
+
+record_and_save_csv():
+
+1. EMG1
+2. EMG2
+3. both
+
+plot():
+
+1. EMG1
+2. EMG2
+3. both
+
+
+20. GENERAL TEST SCRIPT STRUCTURE
+==================================
+
+Every hardware test should generally follow this structure:
+
+1. Read COM port from command line.
+2. Open the connection.
+3. Create DeviceI24.
+4. Obtain the Dyscom layer.
+5. Configure the I24.
+6. Create the required I24 module.
+7. Initialize the module.
+8. Start acquisition.
+9. Perform the specific test.
+10. Verify the result.
+11. Stop acquisition.
+12. Clean up the device.
+13. Print whether the test passed.
+
+
+21. TEST SCRIPT NAMING
+======================
+
+Use valid Python filenames.
+
+Recommended:
+
+test_i24_acquisition.py
+
+test_emg_tools_record.py
+
+test_emg_tools_save_csv.py
+
+test_emg_tools_record_and_save.py
+
+test_emg_tools_plot.py
+
+Do NOT use filenames containing characters such as:
+
+(
+)
+spaces
+
+Example of a bad filename:
+
+test_emg_tools_reord().py
+
+Use:
+
+test_emg_tools_record.py
+
+
+22. TEST OUTPUT
+===============
+
+Tests should clearly indicate:
+
+- COM port
+- device initialization
+- configuration
+- acquisition start
+- test being performed
+- measured result
+- verification result
+- cleanup
+- final PASS/FAIL status
+
+Example:
+
+======================================================================
+TEST: record(channel='EMG1')
+======================================================================
+
+EMG1 recording completed.
+
+Number of samples: 4000
+
+EMG1 only ✓
+
+TEST PASSED
+
+
+23. EXPECTED SAMPLING
+=====================
+
+Current I24 configuration reports:
+
+4000 Hz
+
+Therefore, a 1-second recording is currently expected to contain
+approximately:
+
+4000 samples
+
+A 5-second recording is currently expected to contain approximately:
+
+20000 samples
+
+The actual number should always be verified by the test rather than
+assumed.
+
+
+24. BUFFER
+==========
+
+I24Acquisition maintains an EMGBuffer.
+
+The buffer contains acquired EMGFrame objects.
+
+The buffer is separate from the data returned by I24EMGTools.record().
+
+record() builds its own Python data dictionary from newly acquired
+frames.
+
+
+25. IMPORTANT IMPLEMENTATION RULE
+=================================
+
+The library is intentionally I24-specific.
+
+Do not redesign the module into a generic EMG acquisition library
+unless this is explicitly required.
+
+I24-specific behavior should remain explicit.
+
+In particular:
+
+packet index 2 -> EMG1
+
+packet index 3 -> EMG2
+
+This mapping is part of the I24 library design.
+
+
+26. COMMON TROUBLESHOOTING
+==========================
+
+If Python cannot import i24_emg:
+
+Check that the virtual environment is active.
+
+Then run:
+
+$env:PYTHONPATH="$PWD\src"
+
+
+If the COM port cannot be opened:
+
+Check the I24 connection.
+
+Check Windows Device Manager.
+
+Check the correct COM number.
+
+Then run:
+
+python tests\<TEST_SCRIPT>.py COM<number>
+
+
+If PowerShell refuses to activate the virtual environment:
+
+Run:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Then:
+
+.\.venv\Scripts\Activate.ps1
+
+
+If a test is run from the wrong directory:
+
+Return to the project root:
+
+cd "PATH\TO\I24_EMG_Module"
+
+Then:
+
+$env:PYTHONPATH="$PWD\src"
+
+
+27. QUICK START
+===============
+
+From a new PowerShell window:
+
+cd "PATH\TO\I24_EMG_Module"
+
+.\.venv\Scripts\Activate.ps1
+
+$env:PYTHONPATH="$PWD\src"
+
+python tests\<TEST_SCRIPT>.py COM5
+
+
+Example:
+
+python tests\test_emg_tools_record.py COM5
+
+
+28. DEVELOPMENT RULE
+====================
+
+When adding a new I24 EMG feature:
+
+1. Implement the feature in the appropriate src/i24_emg/ module.
+2. Create a dedicated test script in tests/.
+3. Test the feature against the I24 hardware.
+4. Verify EMG1.
+5. Verify EMG2.
+6. Verify both channels where applicable.
+7. Verify error handling where applicable.
+8. Keep the test script independent and readable.
+9. Update this instruction file if the general workflow changes.
+10. Do not change the established I24 channel mapping without explicitly
+    verifying the hardware/software behavior.
+
+
+END OF I24 EMG MODULE GENERAL TEST INSTRUCTIONS
+```

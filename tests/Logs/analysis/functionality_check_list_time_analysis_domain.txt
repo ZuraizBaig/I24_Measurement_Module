@@ -1,0 +1,41 @@
+I24 EMG PREPROCESSING — TIME-DOMAIN FEATURE TESTS
+STATUS: PASS
+1. Input Validation and Error Handling
+- [x] PASS — Accepts valid, finite, one-dimensional numeric signals.
+- [x] PASS — Rejects empty signals.
+- [x] PASS — Rejects multidimensional signals.
+- [x] PASS — Rejects NaN and infinite values.
+- [x] PASS — Rejects invalid negative or non-finite thresholds.
+2. Time-Domain Feature Calculations
+- [x] PASS — Integrated EMG (IEMG).
+- [x] PASS — Mean Absolute Value (MAV).
+- [x] PASS — Modified Mean Absolute Value 1 (MMAV1).
+- [x] PASS — Modified Mean Absolute Value 2 (MMAV2).
+- [x] PASS — Simple Square Integral (SSI).
+- [x] PASS — Variance.
+- [x] PASS — V-order feature.
+- [x] PASS — Root Mean Square (RMS).
+- [x] PASS — Waveform Length (WL).
+- [x] PASS — Willison Amplitude (WAMP).
+- [x] PASS — Zero Crossings (ZC).
+- [x] PASS — Slope Sign Changes (SSC).
+- [x] PASS — Log Detector (LOG).
+3. Edge Cases and Configuration
+- [x] PASS — Handles single-sample input for WL, WAMP, ZC, and SSC.
+- [x] PASS — Applies configurable thresholds to WAMP, ZC, and SSC.
+- [x] PASS — Supports configurable V-order and variance ddof.
+- [x] PASS — Handles zero-amplitude input in the log detector using epsilon.
+- [x] PASS — Extracts all 13 implemented features through the unified extraction function.
+4. Test Execution Summary
+Metric	Result
+Total tests executed	16
+Passed	16
+Failed	0
+Errors	0
+Overall result	PASS
+Command executed:
+python -m unittest discover -s tests\analysis -v
+
+
+Overall Status: PASS — All 16 time-domain unit tests passed.
+Scope: This report verifies the behavior covered by the executed unit tests. It does not establish clinical validity, benchmark equivalence with EMG Flow, or correctness against every published feature definition. Frequency-domain features, time-frequency analysis, and integration with the complete I24 acquisition pipeline remain outside this test scope.

@@ -1,0 +1,42 @@
+                                                                                     python -m unittest discover -s tests\preprocessing -p "test_preprocessing_pipeline.py" -v
+
+test_artifact_mask_is_boolean (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_artifact_mask_is_boolean)
+Artifact detection returns a Boolean mask. ... ok
+test_call_channel_overrides_configured_channel (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_call_channel_overrides_configured_channel)
+A channel passed to process overrides the default channel. ... ok
+test_channel_and_metadata_are_preserved (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_channel_and_metadata_are_preserved)
+Channel and metadata appear in the result. ... ok
+test_default_configuration (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_default_configuration)
+Default pipeline configuration is initialized. ... ok
+test_detrending_stage_is_recorded (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_detrending_stage_is_recorded)
+The selected detrending stage is recorded. ... ok
+test_empty_signal_is_rejected (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_empty_signal_is_rejected)
+Empty input raises ValueError. ... ok
+test_filter_stages_are_recorded (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_filter_stages_are_recorded)
+Enabled filters are recorded in the processing stages. ... ok
+test_input_signal_is_not_modified (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_input_signal_is_not_modified)
+Processing does not mutate the input array. ... ok
+test_invalid_detrend_method_is_rejected (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_invalid_detrend_method_is_rejected)
+Unsupported detrending methods are rejected. ... ok
+test_moving_average_envelope (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_moving_average_envelope)
+Moving-average envelope stage is recorded. ... ok
+test_multidimensional_signal_is_rejected (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_multidimensional_signal_is_rejected)
+A two-dimensional signal raises ValueError. ... ok
+test_non_boolean_options_are_rejected (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_non_boolean_options_are_rejected)
+Boolean configuration options require actual booleans. ... ok
+test_nonfinite_signal_is_rejected (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_nonfinite_signal_is_rejected)
+NaN and infinity are rejected. ... ok
+test_output_shape_is_preserved (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_output_shape_is_preserved)
+Filtering preserves the number of samples. ... ok
+test_processing_without_filters (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_processing_without_filters)
+Pipeline can run with filters and envelope disabled. ... ok
+test_quality_report_returns_metrics (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_quality_report_returns_metrics)
+Quality report returns a metrics dictionary. ... ok
+test_rms_envelope (test_preprocessing_pipeline.TestEMGPreprocessingPipeline.test_rms_envelope)
+RMS envelope returns a nonnegative signal. ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.010s
+
+OK
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> 

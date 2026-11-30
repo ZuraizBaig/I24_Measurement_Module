@@ -1,0 +1,19 @@
+I24 EMG PREPROCESSING — INTEGRATION TESTS
+Status: FUNCTIONALLY VALIDATED
+CSV Reader and Channel Extraction
+- CSV loading and column preservation — PASS
+- EMG1 extraction — PASS
+- EMG2 extraction — PASS
+End-to-End Pipeline
+- EMG1 CSV-to-pipeline processing — PASS
+- EMG2 independent processing — PASS
+- PreprocessingResult returned correctly — PASS
+- Sampling rate, channel metadata, and sample count — PASS
+- Finite output values — PASS
+- Envelope processing preserves output shape — PASS
+Error Handling
+- Missing channel rejection — PASS
+- Non-finite input rejection — PASS
+Test execution: 6 tests run, 6 passed, 0 failed.
+Overall: FUNCTIONALLY VALIDATED
+Scope: All six integration tests passed using synthetic EMG signals and a temporary CSV file. The CSV reader, channel extraction, preprocessing pipeline, and result model work together for the tested scenarios. This does not establish correctness with real I24 recordings, physical EMG1/EMG2 packet mapping, hardware acquisition, or real-world signal quality.

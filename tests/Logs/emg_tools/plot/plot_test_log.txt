@@ -1,0 +1,90 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python -m tests.test_emg_tools_plot COM5
+2026-10-05 10:46 - INFO - science_mode_4 library version 0.0.23
+======================================================================
+I24 EMG TOOLS - PLOT TEST
+======================================================================
+
+[1] Opening COM5...
+    OK
+
+[2] Creating DeviceI24...
+2026-10-05 10:46 - INFO - Dyscom get operation mode: IDLE
+2026-10-05 10:46 - INFO - Get device id: 230326302
+2026-10-05 10:46 - INFO - Get version, firmware version: 2.0.0 science mode version: 4.0.0, firmware hash: 85510cd, hash type: GIT, is valid hash: True
+    Device initialized.
+
+[3] Getting Dyscom layer...
+    OK
+
+[4] Creating DyscomBackend...
+    OK
+
+[5] Powering measurement module ON...
+2026-10-05 10:46 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_ON
+    OK
+
+[6] Configuring I24...
+    Configured signals:
+        BI
+        EMG_1
+        EMG_2
+        BREATHING
+
+[7] Creating I24Acquisition...
+2026-10-05 10:46 - INFO - Dyscom init, measurement_file_id: , state: UNUSED, frequency: SAMPLES_PER_SECOND_4K
+    Sampling rate: 4000 Hz
+
+[8] Starting acquisition...
+2026-10-05 10:46 - INFO - Dyscom start
+    OK
+
+[9] Creating I24EMGTools...
+    OK
+
+======================================================================
+TEST 1: plot(channel='EMG1')
+======================================================================
+
+A matplotlib window should now appear.
+Close the plot window to continue.
+
+EMG1 plot completed.
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG1 plot ✓
+
+======================================================================
+TEST 2: plot(channel='EMG2')
+======================================================================
+
+A matplotlib window should now appear.
+Close the plot window to continue.
+
+EMG2 plot completed.
+    Time samples: 4000
+    EMG2 samples: 4000
+    EMG2 plot ✓
+
+======================================================================
+TEST 3: plot(channel='both')
+======================================================================
+
+A matplotlib window should now appear.
+Close the plot window to continue.
+
+Both-channel plot completed.
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG2 samples: 4000
+    EMG1 + EMG2 plot ✓
+
+======================================================================
+PLOT() TESTS PASSED
+======================================================================
+
+Verified:
+    plot('EMG1') → PASS
+    plot('EMG2') → PASS
+    plot('both') → PASS
+2026-10-05 10:47 - INFO - Dyscom stop
+2026-10-05 10:47 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_OFF

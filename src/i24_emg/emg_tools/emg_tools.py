@@ -34,20 +34,20 @@ class I24EMGTools:
 
     This class is intentionally I24-specific.
 
-    It uses an already initialized and running I24Acquisition
-    instance for live acquisition functionality and provides
-    higher-level functionality for:
+    It uses an initialized and running I24Acquisition
+    instance for live acquisition functionality.
 
-        - recording EMG frames
-        - selecting EMG1, EMG2, or both
-        - plotting live-recorded EMG signals
-        - plotting previously recorded CSV files
-        - saving EMG data to CSV
+    The acquisition layer provides EMG samples with
+    I24-specific signal identifiers.
 
-    I24-specific channel mapping:
+    Recording and CSV export mapping:
 
-        packet index 2 -> EMG1
-        packet index 3 -> EMG2
+        Acquisition signal identifier
+        "EMG_1" -> recording key "EMG1" -> CSV "EMG_1"
+        "EMG_2" -> recording key "EMG2" -> CSV "EMG_2"
+
+    Raw packet-index mapping is defined in the
+    I24-specific acquisition channel module.
     """
 
     def __init__(self, acquisition: I24Acquisition) -> None:

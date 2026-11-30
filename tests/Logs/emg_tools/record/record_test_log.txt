@@ -1,0 +1,81 @@
+.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_emg_tools_record.py COM5
+2026-10-06 09:37 - INFO - science_mode_4 library version 0.0.23
+======================================================================
+I24 EMG TOOLS - RECORD TEST
+======================================================================
+
+[1] Opening COM5...
+    OK
+
+[2] Creating DeviceI24...
+2026-10-06 09:37 - INFO - Dyscom get operation mode: IDLE
+2026-10-06 09:37 - INFO - Get device id: 230326302
+2026-10-06 09:37 - INFO - Get version, firmware version: 2.0.0 science mode version: 4.0.0, firmware hash: 85510cd, hash type: GIT, is valid hash: True
+    Device initialized.
+
+[3] Getting Dyscom layer...
+    OK
+
+[4] DyscomBackend created.
+
+[5] Powering measurement module ON...
+2026-10-06 09:38 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_ON
+    OK
+
+[6] Configuring I24...
+    OK
+
+[7] Creating I24Acquisition...
+2026-10-06 09:38 - INFO - Dyscom init, measurement_file_id: , state: UNUSED, frequency: SAMPLES_PER_SECOND_4K
+    Sampling rate: 4000 Hz
+
+[8] Starting acquisition...
+2026-10-06 09:38 - INFO - Dyscom start
+    OK
+
+[9] Creating I24EMGTools...
+    OK
+
+======================================================================
+TEST 1: record(channel='EMG1')
+======================================================================
+
+EMG1 recording completed.
+    Number of time samples: 4000
+    Number of EMG1 samples: 4000
+    First 5 EMG1 values: [90.25175476074219, 90.24726867675781, 90.24673461914062, 90.24626922607422, 90.24420928955078]
+    EMG1 only ✓
+
+======================================================================
+TEST 2: record(channel='EMG2')
+======================================================================
+
+EMG2 recording completed.
+    Number of time samples: 4000
+    Number of EMG2 samples: 4000
+    First 5 EMG2 values: [-0.18425945937633514, -0.18425516784191132, -0.1842472106218338, -0.18424586951732635, -0.18424451351165771]
+    EMG2 only ✓
+
+======================================================================
+TEST 3: record(channel='both')
+======================================================================
+
+Both-channel recording completed.
+    Number of time samples: 4000
+    Number of EMG1 samples: 4000
+    Number of EMG2 samples: 4000
+    First 5 EMG1 values: [94.63457489013672, 94.6299057006836, 94.6293716430664, 94.62801361083984, 94.62649536132812]
+    First 5 EMG2 values: [-0.1898522824048996, -0.18984918296337128, -0.18984036147594452, -0.1898316890001297, -0.18982446193695068]
+    EMG1 + EMG2 ✓
+
+======================================================================
+RECORD() TESTS PASSED
+======================================================================
+
+Verified:
+    record('EMG1')  → EMG1 only
+    record('EMG2')  → EMG2 only
+    record('both')  → EMG1 + EMG2
+
+2026-10-06 09:38 - INFO - Dyscom stop
+2026-10-06 09:38 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_OFF

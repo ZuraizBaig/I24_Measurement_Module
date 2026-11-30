@@ -1,0 +1,48 @@
+FUNCTIONAL TEST REPORT
+I24 SIGNAL ACQUISITION MODULE
+
+Test status: FUNCTIONALLY VALIDATED
+
+Hardware communication       PASS
+DeviceI24 initialization     PASS
+Dyscom layer access          PASS
+Measurement power ON         PASS
+I24 signal configuration     PASS
+ADS129x configuration        PASS
+4000 Hz sampling rate        PASS
+Acquisition initialization  PASS
+Acquisition start            PASS
+Live EMG frame reception     PASS
+EMG1 packet mapping          PASS
+EMG2 packet mapping          PASS
+EMG1 signal identification   PASS
+EMG2 signal identification   PASS
+EMG frame structure          PASS
+Acquisition buffering        PASS
+Acquisition stop             PASS
+Measurement power OFF        PASS
+Hardware cleanup             PASS
+
+Verified I24 mapping:
+
+BI          → Channel 1
+EMG_1       → Channel 2 → packet index 2 → EMG1
+EMG_2       → Channel 3 → packet index 3 → EMG2
+BREATHING   → Channel 4
+
+Verified acquisition:
+
+Sampling rate               4000 Hz
+ADS129x output rate          4 kSPS
+Power mode                   HIGH_RESOLUTION
+Live frames tested           20
+EMG samples per frame        2
+Buffer length after test     20
+
+Minor issue:
+
+SamplingInfo "Frames received" counter = 0
+while buffer length = 20.
+
+The acquisition and buffering themselves are working correctly.
+The counter discrepancy does not affect live EMG acquisition.

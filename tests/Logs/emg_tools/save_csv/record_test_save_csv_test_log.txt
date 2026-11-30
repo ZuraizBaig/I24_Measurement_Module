@@ -1,0 +1,193 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_emg_tools_plot.py COM5
+2026-10-06 10:23 - INFO - science_mode_4 library version 0.0.23
+======================================================================
+I24 EMG TOOLS - PLOT TEST
+======================================================================
+
+[1] Opening COM5...
+    OK
+
+[2] Creating DeviceI24...
+2026-10-06 10:23 - INFO - Dyscom get operation mode: IDLE
+2026-10-06 10:23 - INFO - Get device id: 230326302
+2026-10-06 10:23 - INFO - Get version, firmware version: 2.0.0 science mode version: 4.0.0, firmware hash: 85510cd, hash type: GIT, is valid hash: True
+    Device initialized.
+
+[3] Getting Dyscom layer...
+    OK
+
+[4] Creating DyscomBackend...
+    OK
+
+[5] Powering measurement module ON...
+2026-10-06 10:23 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_ON
+    OK
+
+[6] Configuring I24...
+    Configured signals:
+        BI
+        EMG_1
+        EMG_2
+        BREATHING
+
+[7] Creating I24Acquisition...
+2026-10-06 10:24 - INFO - Dyscom init, measurement_file_id: , state: UNUSED, frequency: SAMPLES_PER_SECOND_4K
+    Sampling rate: 4000 Hz
+
+[8] Starting acquisition...
+2026-10-06 10:24 - INFO - Dyscom start
+    OK
+
+[9] Creating I24EMGTools...
+    OK
+
+======================================================================
+TEST 1: plot(channel='EMG1')
+======================================================================
+
+A matplotlib window should now appear.
+Close the plot window to continue.
+
+EMG1 plot completed.
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG1 plot ✓
+
+======================================================================
+TEST 2: plot(channel='EMG2')
+======================================================================
+
+A matplotlib window should now appear.
+Close the plot window to continue.
+
+EMG2 plot completed.
+    Time samples: 4000
+    EMG2 samples: 4000
+    EMG2 plot ✓
+
+======================================================================
+TEST 3: plot(channel='both')
+======================================================================
+
+A matplotlib window should now appear.
+Close the plot window to continue.
+2026-10-06 10:24 - INFO - Dyscom stop
+2026-10-06 10:24 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_OFF
+Traceback (most recent call last):
+  File "C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\tests\test_emg_tools_plot.py", line 231, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\baig\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\baig\AppData\Local\Programs\Python\Python314\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\baig\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\tests\test_emg_tools_plot.py", line 186, in main
+    data = await tools.plot(
+           ^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\src\i24_emg\emg_tools\emg_tools.py", line 194, in plot
+    data = await self.record(
+           ^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\src\i24_emg\emg_tools\emg_tools.py", line 123, in record
+    frame = await self._acquisition.read_frame(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout=timeout
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\src\i24_emg\acquisition\i24_acquisition.py", line 147, in read_frame
+    packet = await self._backend.get_live_packet(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\src\i24_emg\acquisition\backend.py", line 221, in get_live_packet
+    raise TimeoutError(
+    ...<2 lines>...
+    )
+TimeoutError: No I24 live-data packet received within 1.000 seconds.
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_emg_tools_both _plots.py COM5
+C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\.venv\Scripts\python.exe: can't open file 'C:\\Users\\baig\\OneDrive - HM Management Services GmbH\\Desktop\\I24 Programs\\I24_EMG_Module\\tests\\test_emg_tools_both': [Errno 2] No such file or directory
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_emg_tools_both_plots.py COM5 
+2026-10-06 10:27 - INFO - science_mode_4 library version 0.0.23
+======================================================================
+I24 EMG TOOLS - ISOLATED PLOT(BOTH) TEST
+======================================================================
+
+[1] Opening COM5...
+    OK
+
+[2] Creating DeviceI24...
+2026-10-06 10:27 - INFO - Dyscom get operation mode: IDLE
+2026-10-06 10:27 - INFO - Get device id: 230326302
+2026-10-06 10:27 - INFO - Get version, firmware version: 2.0.0 science mode version: 4.0.0, firmware hash: 85510cd, hash type: GIT, is valid hash: True
+    Device initialized.
+
+[3] Getting Dyscom layer...
+    OK
+
+[4] Creating DyscomBackend...
+    OK
+
+[5] Powering measurement module ON...
+2026-10-06 10:27 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_ON
+    OK
+
+[6] Configuring I24...
+    Configured signals:
+        2
+        3
+        9
+        12
+
+    Enabled application channels:
+        I24Channel.EMG1
+        I24Channel.EMG2
+    OK
+
+[7] Creating I24Acquisition...
+2026-10-06 10:27 - INFO - Dyscom init, measurement_file_id: , state: UNUSED, frequency: SAMPLES_PER_SECOND_4K
+    Sampling rate: 4000 Hz
+
+[8] Starting acquisition...
+2026-10-06 10:27 - INFO - Dyscom start
+    OK
+
+[9] Creating I24EMGTools...
+    OK
+
+======================================================================
+TEST: plot(channel='both')
+======================================================================
+
+Recording EMG1 + EMG2 for 1 second...
+A matplotlib window should appear after recording.
+Close the plot window to continue.
+
+Plot completed.
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG2 samples: 4000
+
+======================================================================
+ISOLATED PLOT(BOTH) TEST PASSED
+======================================================================
+
+Verified:
+    plot('both') → PASS
+    Time samples → 4000
+    EMG1 samples → 4000
+    EMG2 samples → 4000
+2026-10-06 10:27 - INFO - Dyscom stop
+2026-10-06 10:27 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_OFF

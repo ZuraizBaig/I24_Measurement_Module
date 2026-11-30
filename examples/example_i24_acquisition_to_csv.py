@@ -35,7 +35,7 @@ OUTPUT_FILE = (
     / "i24_emg_recording.csv"
 )
 '''
-OUTPUT_FILE = PROJECT_ROOT / "output" / "acquisitions/i24_emg_recording.csv"
+OUTPUT_FILE = PROJECT_ROOT / "output" / "acquisitions/test_am_30_11_2026.csv"
 
 
 async def main():

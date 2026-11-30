@@ -1,0 +1,37 @@
+# I24 EMG PREPROCESSING — FILTER TESTS
+
+**Status: FUNCTIONALLY VALIDATED**
+
+### Filter functionality
+- `bandpass_filter()` — PASS
+- `highpass_filter()` — PASS
+- `lowpass_filter()` — PASS
+- `notch_filter()` — PASS
+- `detrend()` — PASS
+
+### Signal conditioning
+- Full-wave rectification — PASS
+- RMS envelope — PASS
+- Moving-average envelope — PASS
+
+### Validation and signal integrity
+- Invalid cutoff rejection — PASS
+- Invalid sampling rate rejection — PASS
+- Empty signal rejection — PASS
+- Input signal preservation — PASS
+- Output shape preservation — PASS
+
+### Signal quality and artifacts
+- Spike artifact detection — PASS
+- Boolean artifact mask — PASS
+- Signal quality metrics — PASS
+- Clipping detection — PASS
+- Low-frequency attenuation — PASS
+- High-frequency attenuation — PASS
+- 50 Hz interference attenuation — PASS
+
+**Test execution:** 18 tests run, 18 passed, 0 failed.
+
+**Overall: FUNCTIONALLY VALIDATED**
+
+**Scope:** The tested filter and signal-processing functions passed their unit tests. End-to-end preprocessing, real I24 CSV compatibility, hardware acquisition, and physical channel mapping have not yet been validated by this test report.

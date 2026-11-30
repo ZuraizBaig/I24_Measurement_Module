@@ -4,26 +4,36 @@ from .models import I24Channel
 
 
 # =========================================================
-# Fixed I24 EMG live-data mapping
+# Fixed I24 EMG channel mapping
 # =========================================================
 #
-# I24 signal configuration:
+# This module defines the mapping between raw I24 live-data
+# packet indices and the logical EMG channels exposed by
+# this acquisition library.
 #
-#   Channel 1 -> BI
-#   Channel 2 -> EMG1
-#   Channel 3 -> EMG2
-#   Channel 4 -> BREATHING
+# Data flow:
 #
-# For the I24 live-data packet used by this acquisition
-# module, the EMG signals are exposed at:
+#   Raw packet entry       Logical channel
+#   -------------------------------------
+#   packet.samples[2]  ->  EMG1
+#   packet.samples[3]  ->  EMG2
 #
-#   packet index 2 -> EMG1
-#   packet index 3 -> EMG2
+# The acquisition layer additionally assigns the following
+# signal identifiers:
 #
-# This mapping is I24-specific.
+#   EMG1 -> "EMG_1"
+#   EMG2 -> "EMG_2"
 #
-# There is deliberately NO EMG3 mapping.
+# The EMG Tools recording interface uses:
 #
+#   EMG1 -> recording key "EMG1" -> CSV column "EMG_1"
+#   EMG2 -> recording key "EMG2" -> CSV column "EMG_2"
+#
+# This mapping describes the implementation of this
+# I24-specific library. It is not a generic ScienceMode4
+# channel mapping.
+#
+# =========================================================
 
 
 PACKET_TO_CHANNEL: dict[int, I24Channel] = {

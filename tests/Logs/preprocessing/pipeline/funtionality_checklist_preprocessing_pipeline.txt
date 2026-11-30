@@ -1,0 +1,27 @@
+I24 EMG PREPROCESSING — PIPELINE TESTS
+Status: FUNCTIONALLY VALIDATED
+Pipeline configuration
+- Default configuration initialization — PASS
+- Processing with filters and envelope disabled — PASS
+- Invalid detrending method rejection — PASS
+- Non-boolean configuration option rejection — PASS
+Signal processing and integrity
+- Detrending stage tracking — PASS
+- Notch and bandpass stage tracking — PASS
+- RMS envelope calculation — PASS
+- Moving-average envelope calculation — PASS
+- Output shape preservation — PASS
+- Input signal preservation — PASS
+Data and metadata handling
+- Channel and metadata preservation — PASS
+- Per-call channel override — PASS
+Validation and error handling
+- Empty signal rejection — PASS
+- Multidimensional signal rejection — PASS
+- NaN and infinity rejection — PASS
+Signal quality and artifact detection
+- Quality report returns metrics — PASS
+- Artifact detection returns a Boolean mask — PASS
+Test execution: 17 tests run, 17 passed, 0 failed.
+Overall: FUNCTIONALLY VALIDATED
+Scope: The tested pipeline configuration, signal processing, metadata handling, validation, quality reporting, and artifact detection functions passed their unit tests using synthetic signals. End-to-end processing of actual I24 CSV recordings, physical EMG1/EMG2 channel mapping, hardware integration, and real-world signal quality have not yet been validated by this test report.

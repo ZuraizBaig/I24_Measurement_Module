@@ -1,0 +1,24 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python -m unittest discover -s tests\preprocessing -p "test_preprocessing_filters.py" -v
+test_artifact_detection_flags_spike (test_preprocessing_filters.TestAdvancedFilters.test_artifact_detection_flags_spike) ... ok
+test_artifact_detection_returns_boolean_mask (test_preprocessing_filters.TestAdvancedFilters.test_artifact_detection_returns_boolean_mask) ... ok
+test_bandpass_filter_preserves_shape (test_preprocessing_filters.TestAdvancedFilters.test_bandpass_filter_preserves_shape) ... ok
+test_bandpass_rejects_invalid_cutoffs (test_preprocessing_filters.TestAdvancedFilters.test_bandpass_rejects_invalid_cutoffs) ... ok
+test_detrend_constant (test_preprocessing_filters.TestAdvancedFilters.test_detrend_constant) ... ok
+test_detrend_linear (test_preprocessing_filters.TestAdvancedFilters.test_detrend_linear) ... ok
+test_highpass_filter_reduces_low_frequency (test_preprocessing_filters.TestAdvancedFilters.test_highpass_filter_reduces_low_frequency) ... ok
+test_input_signal_is_not_modified (test_preprocessing_filters.TestAdvancedFilters.test_input_signal_is_not_modified) ... ok
+test_invalid_empty_signal (test_preprocessing_filters.TestAdvancedFilters.test_invalid_empty_signal) ... ok
+test_invalid_sampling_rate (test_preprocessing_filters.TestAdvancedFilters.test_invalid_sampling_rate) ... ok
+test_lowpass_filter_reduces_high_frequency (test_preprocessing_filters.TestAdvancedFilters.test_lowpass_filter_reduces_high_frequency) ... ok
+test_moving_average_envelope (test_preprocessing_filters.TestAdvancedFilters.test_moving_average_envelope) ... ok
+test_notch_filter_reduces_50_hz_component (test_preprocessing_filters.TestAdvancedFilters.test_notch_filter_reduces_50_hz_component) ... ok
+test_quality_metrics (test_preprocessing_filters.TestAdvancedFilters.test_quality_metrics) ... ok
+test_quality_metrics_clipping (test_preprocessing_filters.TestAdvancedFilters.test_quality_metrics_clipping) ... ok
+test_rectification (test_preprocessing_filters.TestAdvancedFilters.test_rectification) ... ok
+test_rms_envelope_constant_signal (test_preprocessing_filters.TestAdvancedFilters.test_rms_envelope_constant_signal) ... ok
+test_rms_envelope_nonnegative (test_preprocessing_filters.TestAdvancedFilters.test_rms_envelope_nonnegative) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.015s
+
+OK

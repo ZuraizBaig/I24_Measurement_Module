@@ -1,0 +1,17 @@
+                                                                              python -m unittest discover -s tests\preprocessing -p "test_preprocessing_models.py" -vktop\I24 Programs\I24_EMG_Module> 
+test_custom_configuration (test_preprocessing_models.TestEnvelopeConfig.test_custom_configuration) ... ok
+test_default_configuration (test_preprocessing_models.TestEnvelopeConfig.test_default_configuration) ... ok
+test_custom_configuration (test_preprocessing_models.TestFilterConfig.test_custom_configuration) ... ok
+test_default_configuration (test_preprocessing_models.TestFilterConfig.test_default_configuration) ... ok
+test_channel_stages_and_metadata (test_preprocessing_models.TestPreprocessingResult.test_channel_stages_and_metadata) ... ok
+test_duration_calculation (test_preprocessing_models.TestPreprocessingResult.test_duration_calculation) ... ok
+test_empty_signal_rejected (test_preprocessing_models.TestPreprocessingResult.test_empty_signal_rejected) ... ok
+test_invalid_sampling_rate_rejected (test_preprocessing_models.TestPreprocessingResult.test_invalid_sampling_rate_rejected) ... ok
+test_multidimensional_signal_rejected (test_preprocessing_models.TestPreprocessingResult.test_multidimensional_signal_rejected) ... ok
+test_result_preserves_signal (test_preprocessing_models.TestPreprocessingResult.test_result_preserves_signal) ... ok
+test_sample_count (test_preprocessing_models.TestPreprocessingResult.test_sample_count) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK

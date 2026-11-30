@@ -46,7 +46,7 @@ from i24_emg.preprocessing.filters import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-CSV_PATH = PROJECT_ROOT / "output" / "acquisitions" / "i24_emg_recording.csv"
+CSV_PATH = PROJECT_ROOT / "output" / "acquisitions" / "test_am_30_11_2026.csv"
 
 OUTPUT_DIR = PROJECT_ROOT / "output" / "preprocessed"
 

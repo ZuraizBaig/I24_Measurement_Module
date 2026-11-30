@@ -1,0 +1,12 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python -m unittest discover -s tests\emg_tools -p "test_emg_tools_frequency_visualizations.py" -v
+2026-10-15 09:41 - INFO - science_mode_4 library version 0.0.23
+test_both_channels (test_emg_tools_frequency_visualizations.TestFrequencyVisualizations.test_both_channels) ... ok
+test_missing_csv (test_emg_tools_frequency_visualizations.TestFrequencyVisualizations.test_missing_csv) ... ok
+test_plot_fft_csv (test_emg_tools_frequency_visualizations.TestFrequencyVisualizations.test_plot_fft_csv) ... ok
+test_plot_psd_csv (test_emg_tools_frequency_visualizations.TestFrequencyVisualizations.test_plot_psd_csv) ... ok
+test_plot_spectrogram_csv (test_emg_tools_frequency_visualizations.TestFrequencyVisualizations.test_plot_spectrogram_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.959s
+
+OK

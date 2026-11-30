@@ -1,0 +1,22 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python -m unittest discover -s tests\analysis -v
+test_feature_extraction (test_time_domain.TestTimeDomainFeatures.test_feature_extraction) ... ok
+test_iemg (test_time_domain.TestTimeDomainFeatures.test_iemg) ... ok
+test_invalid_inputs (test_time_domain.TestTimeDomainFeatures.test_invalid_inputs) ... ok
+test_invalid_threshold (test_time_domain.TestTimeDomainFeatures.test_invalid_threshold) ... ok
+test_log_detector (test_time_domain.TestTimeDomainFeatures.test_log_detector) ... ok
+test_mav (test_time_domain.TestTimeDomainFeatures.test_mav) ... ok
+test_modified_mav_features (test_time_domain.TestTimeDomainFeatures.test_modified_mav_features) ... ok
+test_rms (test_time_domain.TestTimeDomainFeatures.test_rms) ... ok
+test_single_sample (test_time_domain.TestTimeDomainFeatures.test_single_sample) ... ok
+test_slope_sign_changes (test_time_domain.TestTimeDomainFeatures.test_slope_sign_changes) ... ok
+test_ssi (test_time_domain.TestTimeDomainFeatures.test_ssi) ... ok
+test_variance (test_time_domain.TestTimeDomainFeatures.test_variance) ... ok
+test_vorder (test_time_domain.TestTimeDomainFeatures.test_vorder) ... ok
+test_waveform_length (test_time_domain.TestTimeDomainFeatures.test_waveform_length) ... ok
+test_willison_amplitude (test_time_domain.TestTimeDomainFeatures.test_willison_amplitude) ... ok
+test_zero_crossings (test_time_domain.TestTimeDomainFeatures.test_zero_crossings) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.008s
+
+OKS

@@ -1,0 +1,119 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_emg_tools_record_and_save_csv.py COM5
+2026-10-06 10:07 - INFO - science_mode_4 library version 0.0.23
+======================================================================
+I24 EMG TOOLS - RECORD_AND_SAVE_CSV TEST
+======================================================================
+
+[1] Opening COM5...
+    OK
+
+[2] Creating DeviceI24...
+2026-10-06 10:07 - INFO - Dyscom get operation mode: LIVE_MEASURING_PRE
+2026-10-06 10:07 - INFO - Dyscom stop
+2026-10-06 10:07 - INFO - Get device id: 230326302
+2026-10-06 10:07 - INFO - Get version, firmware version: 2.0.0 science mode version: 4.0.0, firmware hash: 85510cd, hash type: GIT, is valid hash: True
+    Device initialized.
+
+[3] Getting Dyscom layer...
+    OK
+
+[4] Creating DyscomBackend...
+    OK
+
+[5] Powering measurement module ON...
+2026-10-06 10:07 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_ON
+    OK
+
+[6] Configuring I24...
+    Configured signals:
+        2
+        3
+        9
+        12
+
+    Enabled application channels:
+        I24Channel.EMG1
+        I24Channel.EMG2
+    OK
+
+[7] Creating I24Acquisition...
+2026-10-06 10:07 - INFO - Dyscom init, measurement_file_id: , state: UNUSED, frequency: SAMPLES_PER_SECOND_4K
+    Sampling rate: 4000 Hz
+
+[8] Starting acquisition...
+2026-10-06 10:07 - INFO - Dyscom start
+    OK
+
+[9] Creating I24EMGTools...
+    OK
+
+======================================================================
+TEST 1: record_and_save_csv(channel='EMG1')
+======================================================================
+
+Record result:
+    Time samples: 4000
+    EMG1 samples: 4000
+
+Checking CSV file: record_and_save_emg1.csv
+    Columns: ['time_seconds', 'EMG_1']
+    Data rows: 4000
+    CSV structure ✓
+    Numeric data ✓
+    EMG1 record ✓
+    EMG1 CSV save ✓
+
+======================================================================
+TEST 2: record_and_save_csv(channel='EMG2')
+======================================================================
+
+Record result:
+    Time samples: 4000
+    EMG2 samples: 4000
+
+Checking CSV file: record_and_save_emg2.csv
+    Columns: ['time_seconds', 'EMG_2']
+    Data rows: 4000
+    CSV structure ✓
+    Numeric data ✓
+    EMG2 record ✓
+    EMG2 CSV save ✓
+
+======================================================================
+TEST 3: record_and_save_csv(channel='both')
+======================================================================
+
+Record result:
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG2 samples: 4000
+
+Checking CSV file: record_and_save_both.csv
+    Columns: ['time_seconds', 'EMG_1', 'EMG_2']
+    Data rows: 4000
+    CSV structure ✓
+    Numeric data ✓
+    Both-channel record ✓
+    Both-channel CSV save ✓
+
+======================================================================
+RECORD_AND_SAVE_CSV() TESTS PASSED
+======================================================================
+
+Verified:
+    record_and_save_csv('EMG1') → PASS
+        4000 time + 4000 EMG1 samples
+        CSV created and validated
+
+    record_and_save_csv('EMG2') → PASS
+        4000 time + 4000 EMG2 samples
+        CSV created and validated
+
+    record_and_save_csv('both') → PASS
+        4000 time + 4000 EMG1 + 4000 EMG2 samples
+        CSV created and validated
+
+Output directory:
+    C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module\test_output
+2026-10-06 10:07 - INFO - Dyscom stop
+2026-10-06 10:07 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_OFF

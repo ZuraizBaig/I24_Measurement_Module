@@ -1,0 +1,42 @@
+I24 EMG — FREQUENCY-DOMAIN FEATURE TESTS
+STATUS: PASS
+1. Power Spectral Density (PSD)
+- [x] PASS — Calculates PSD using Welch’s method.
+- [x] PASS — Returns matching frequency and PSD arrays.
+- [x] PASS — Produces finite, non-negative PSD values.
+- [x] PASS — Supports configurable sampling rate and segment length.
+- [x] PASS — Supports frequency-range selection.
+- [x] PASS — Rejects invalid frequency ranges and segment lengths.
+2. Frequency-Domain Feature Calculations
+- [x] PASS — Total Spectral Power.
+- [x] PASS — Mean Frequency (MNF).
+- [x] PASS — Median Frequency (MDF).
+- [x] PASS — Peak Frequency.
+- [x] PASS — Frequency Variance.
+- [x] PASS — Frequency Standard Deviation.
+- [x] PASS — Spectral Entropy.
+- [x] PASS — Spectral Edge Frequency.
+3. Input Validation and Error Handling
+- [x] PASS — Rejects empty, multidimensional, NaN, and infinite signals.
+- [x] PASS — Rejects invalid sampling rates.
+- [x] PASS — Rejects malformed spectra and negative PSD values.
+- [x] PASS — Rejects spectra with zero total power.
+- [x] PASS — Validates spectral-edge percentile.
+- [x] PASS — Validates frequency-range configuration.
+4. Unified Feature Extraction
+- [x] PASS — Extracts all eight implemented frequency-domain features.
+- [x] PASS — Returns finite scalar feature values for the test signal.
+- [x] PASS — Supports configurable spectral-edge percentile.
+5. Test Execution Summary
+Metric	Result
+Total tests executed	17
+Passed	17
+Failed	0
+Errors	0
+Overall result	PASS
+Command executed:
+python -m unittest discover -s tests\analysis -p "test_frequency_domain.py" -v
+
+
+Overall Status: PASS — All 17 frequency-domain unit tests passed.
+Scope: This report confirms the behavior covered by the executed unit tests. It does not establish clinical validity or equivalence with EMG Flow or other reference implementations. Feature-definition validation against the selected EMG reference, real I24 EMG signal testing, and integration with the acquisition and preprocessing modules remain unverified.

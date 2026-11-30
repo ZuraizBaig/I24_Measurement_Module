@@ -13,15 +13,8 @@ build/
 dist/
 *.egg-info/
 
-# Tests
-tests/
-
-# Generated outputs
-output/
-test_output/
-preprocessing_example_results/
-examples/output/
-examples/frequency_visualizations/
+# Unwanted archive
+src/i24_emg/acquisition.zip
 
 # Measurement data
 data/

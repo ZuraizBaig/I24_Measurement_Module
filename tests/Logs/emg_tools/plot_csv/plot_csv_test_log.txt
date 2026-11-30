@@ -1,0 +1,50 @@
+python tests\test_emg_tools_plot_csv.py COM5  
+2026-10-06 10:35 - INFO - science_mode_4 library version 0.0.23
+
+Testing plot_csv() → EMG1
+Recording data loaded → PASS
+Time samples = 4000 → PASS
+EMG1 samples = 4000 → PASS
+Plot displayed → PASS
+
+Testing plot_csv() → EMG2
+Recording data loaded → PASS
+Time samples = 4000 → PASS
+EMG2 samples = 4000 → PASS
+Plot displayed → PASS
+
+Testing plot_csv() → both
+Recording data loaded → PASS
+Time samples = 4000 → PASS
+EMG1 samples = 4000 → PASS
+EMG2 samples = 4000 → PASS
+Plot displayed → PASS
+
+===================================
+plot_csv() TEST → ALL PASSED
+===================================
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_emg_tools_plot_csv.py COM5
+2026-10-06 10:36 - INFO - science_mode_4 library version 0.0.23
+
+Testing plot_csv() → EMG1
+Recording data loaded → PASS
+Time samples = 4000 → PASS
+EMG1 samples = 4000 → PASS
+Plot displayed → PASS
+
+Testing plot_csv() → EMG2
+Recording data loaded → PASS
+Time samples = 4000 → PASS
+EMG2 samples = 4000 → PASS
+Plot displayed → PASS
+
+Testing plot_csv() → both
+Recording data loaded → PASS
+Time samples = 4000 → PASS
+EMG1 samples = 4000 → PASS
+EMG2 samples = 4000 → PASS
+Plot displayed → PASS
+
+===================================
+plot_csv() TEST → ALL PASSED
+===================================

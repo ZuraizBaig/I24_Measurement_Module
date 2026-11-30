@@ -1,0 +1,20 @@
+I24 EMG TOOLS — SAVE_CSV()
+Status: FUNCTIONALLY VALIDATED
+
+save_csv("EMG1")       PASS
+    time_seconds + EMG_1
+    4000 data rows
+
+save_csv("EMG2")       PASS
+    time_seconds + EMG_2
+    4000 data rows
+
+save_csv("both")       PASS
+    time_seconds + EMG_1 + EMG_2
+    4000 data rows
+
+CSV file creation       PASS
+CSV headers             PASS
+Data rows               PASS
+Channel selection       PASS
+Hardware cleanup        PASS

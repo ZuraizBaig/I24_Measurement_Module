@@ -29,7 +29,7 @@ CSV_FILE = (
     PROJECT_ROOT
     / "output"
     / "acquisitions"
-    / "i24_emg_recording.csv"
+    / "test_am_30_11_2026.csv"
 )
 
 CHANNEL_NAME = "EMG_1"
@@ -43,7 +43,7 @@ SIGNAL_UNIT = "V"
 
 OUTPUT_FILE = (
     Path(__file__).resolve().parent
-    / "feature_results.csv"
+    / "feature_results_test_am_30_11_2026.csv"
 )
 
 

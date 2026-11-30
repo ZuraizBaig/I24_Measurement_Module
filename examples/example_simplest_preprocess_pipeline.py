@@ -19,7 +19,7 @@ CSV_PATH = (
     PROJECT_ROOT
     / "output"
     / "acquisitions"
-    / "i24_emg_recording.csv"
+    / "test_am_30_11_2026.csv"
 )
 
 FS = 4000.0

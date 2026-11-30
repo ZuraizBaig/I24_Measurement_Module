@@ -327,7 +327,7 @@ async def acquire_breathing_signal(
                     )
 
                     sample_count += 1
-
+            await asyncio.sleep(0)
         # -------------------------------------------------------------
         # 7. Acquisition summary
         # -------------------------------------------------------------

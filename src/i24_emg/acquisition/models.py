@@ -10,7 +10,7 @@ class I24Channel(str, Enum):
     Logical EMG channels exposed by the I24 acquisition module.
 
     These names represent the logical channels used by the
-    acquisition library. They are not ADS1294R channel numbers.
+    acquisition library. They are not ADS1294R output numbers.
     """
 
     EMG1 = "EMG1"
@@ -29,11 +29,12 @@ class ChannelSample:
     channel: I24Channel
     value: float
 
-    # Original entry position inside the I24 live-data packet.
+        # Original entry position inside the raw I24 live-data
+    # packet.
     #
-    # For the current I24 configuration:
-    #   1 -> EMG1
-    #   2 -> EMG2
+    # The interpretation of this index is defined by the
+    # I24-specific channel mapping in channel.py.
+    
     packet_index: int
 
     # Status information from the ScienceMode4 packet.

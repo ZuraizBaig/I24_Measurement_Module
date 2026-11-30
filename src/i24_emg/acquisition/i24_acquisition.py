@@ -21,22 +21,14 @@ class I24Acquisition:
     ScienceMode4/Dyscom performs the actual hardware
     communication.
 
-    This class converts the raw I24 live-data packets into
-    our own I24-specific EMG models.
+    This class converts raw I24 live-data packets into
+    library-level EMGFrame and ChannelSample objects.
 
-    Fixed I24 configuration:
+    The packet-index-to-channel mapping is defined in
+    the I24-specific channel module.
 
-        Channel 1 -> BI
-        Channel 2 -> EMG1
-        Channel 3 -> EMG2
-        Channel 4 -> BREATHING
-
-    Fixed I24 live-packet mapping:
-
-        packet index 2 -> EMG1
-        packet index 3 -> EMG2
-
-    This mapping is intentionally I24-specific.
+    Only the mapped EMG channels are exposed by this
+    acquisition layer.
     """
 
     def __init__(
@@ -130,13 +122,11 @@ class I24Acquisition:
         """
         Read one I24 EMG frame.
 
-        Fixed I24 mapping:
+        The packet-index-to-channel mapping is defined in
+        channel.py.
 
-            packet index 2 -> EMG1
-            packet index 3 -> EMG2
-
-        Only these two channels are exposed by this
-        acquisition layer.
+        Only the mapped EMG channels are extracted and
+        exposed in the returned frame.
         """
 
         if not self._running:

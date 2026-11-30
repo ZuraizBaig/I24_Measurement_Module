@@ -1,0 +1,229 @@
+(.venv) PS C:\Users\baig\OneDrive - HM Management Services GmbH\Desktop\I24 Programs\I24_EMG_Module> python tests\test_i24_acquisition.py COM5
+2026-10-06 08:59 - INFO - science_mode_4 library version 0.0.23
+======================================================================
+I24 ACQUISITION LIBRARY - HARDWARE TEST
+======================================================================
+
+COM port: COM5
+
+[1] Opening serial connection...
+    OK
+
+[2] Creating DeviceI24...
+2026-10-06 08:59 - INFO - Dyscom get operation mode: IDLE
+2026-10-06 08:59 - INFO - Get device id: 230326302
+2026-10-06 08:59 - INFO - Get version, firmware version: 2.0.0 science mode version: 4.0.0, firmware hash: 85510cd, hash type: GIT, is valid hash: True
+    Device initialized.
+
+[3] Getting Dyscom layer...
+    OK
+
+    DyscomBackend created.
+
+[4] Powering measurement module ON...
+2026-10-06 08:59 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_ON
+    OK
+
+[5] Creating fixed I24 acquisition configuration...
+    Configuration created.
+
+    Fixed I24 signal configuration:
+        ('BI', 'EMG_1', 'EMG_2', 'BREATHING')
+        BI -> Channel 1 -> PASS
+        EMG_1 -> Channel 2 -> PASS
+        EMG_2 -> Channel 3 -> PASS
+        BREATHING -> Channel 4 -> PASS
+
+    Enabled application channels:
+        I24Channel.EMG1
+        I24Channel.EMG2
+
+    Fixed I24 configuration -> PASS
+
+[6] Configuring ADS129x acquisition...
+    Output data rate: 4 kSPS
+    Power mode: HIGH_RESOLUTION
+
+[7] Creating I24Acquisition...
+    I24Acquisition created.
+
+[8] Initializing I24 acquisition...
+2026-10-06 08:59 - INFO - Dyscom init, measurement_file_id: , state: UNUSED, frequency: SAMPLES_PER_SECOND_4K
+    OK
+    Sampling rate: 4000 Hz
+    Frequency enum: 4
+    Measurement file ID: 
+    Sampling rate 4000 Hz -> PASS
+
+[9] Starting acquisition...
+2026-10-06 08:59 - INFO - Dyscom start
+    OK
+    is_running = True
+
+[10] Reading live EMG frames
+======================================================================
+
+FRAME 1
+----------------------------------------------------------------------
+time_offset = 0
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.48955154418945 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.1243956908583641 | status=frozenset()
+
+FRAME 2
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.50462341308594 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12443152815103531 | status=frozenset()
+
+FRAME 3
+----------------------------------------------------------------------
+time_offset = 250
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.52556610107422 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12446912378072739 | status=frozenset()
+
+FRAME 4
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.546878814697266 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.1245114803314209 | status=frozenset()
+
+FRAME 5
+----------------------------------------------------------------------
+time_offset = 250
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.56880187988281 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12455439567565918 | status=frozenset()
+
+FRAME 6
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.59278106689453 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12459874153137207 | status=frozenset()
+
+FRAME 7
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.61189651489258 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12464022636413574 | status=frozenset()
+
+FRAME 8
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.63290786743164 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12468067556619644 | status=frozenset()
+
+FRAME 9
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.65522384643555 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12472430616617203 | status=frozenset()
+
+FRAME 10
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.676143646240234 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12475863844156265 | status=frozenset()
+
+FRAME 11
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.697853088378906 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12479797750711441 | status=frozenset()
+
+FRAME 12
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.71460723876953 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12483152002096176 | status=frozenset()
+
+FRAME 13
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.73545455932617 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.1248718872666359 | status=frozenset()
+
+FRAME 14
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.75333786010742 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12490757554769516 | status=frozenset()
+
+FRAME 15
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.76796340942383 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12494286149740219 | status=frozenset()
+
+FRAME 16
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.78228759765625 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12497314065694809 | status=frozenset()
+
+FRAME 17
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.79582214355469 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12499769777059555 | status=frozenset()
+
+FRAME 18
+----------------------------------------------------------------------
+time_offset = 250
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.806034088134766 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.1250201016664505 | status=frozenset()
+
+FRAME 19
+----------------------------------------------------------------------
+time_offset = 249
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.813865661621094 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.1250358372926712 | status=frozenset()
+
+FRAME 20
+----------------------------------------------------------------------
+time_offset = 250
+number of EMG samples = 2
+packet_index=2 | channel=I24Channel.EMG1 | signal_type=EMG_1 | value=62.81858825683594 | status=frozenset()
+packet_index=3 | channel=I24Channel.EMG2 | signal_type=EMG_2 | value=-0.12505006790161133 | status=frozenset()
+
+[11] Verifying fixed I24 EMG mapping...
+    EMG1 -> packet index 2 -> PASS
+    EMG1 -> I24Channel.EMG1 -> PASS
+    EMG1 -> EMG_1 -> PASS
+    EMG2 -> packet index 3 -> PASS
+    EMG2 -> I24Channel.EMG2 -> PASS
+    EMG2 -> EMG_2 -> PASS
+
+[12] Acquisition statistics
+    Frames received: 0
+    Buffer length: 20
+    Sampling rate: 4000 Hz
+    Buffer length -> PASS
+
+[13] Stopping acquisition...
+2026-10-06 08:59 - INFO - Dyscom stop
+    OK
+    is_running = False
+
+======================================================================
+I24 ACQUISITION TEST PASSED
+======================================================================
+2026-10-06 08:59 - INFO - Dyscom power module, module: MEASUREMENT, power: SWITCH_OFF
+

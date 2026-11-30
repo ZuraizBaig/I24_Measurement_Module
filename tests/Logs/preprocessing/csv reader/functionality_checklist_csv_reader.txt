@@ -1,0 +1,24 @@
+# I24 EMG PREPROCESSING — CSV READER TESTS
+
+Status: FUNCTIONALLY VALIDATED
+
+### CSV file handling
+
+- Valid CSV file reading — PASS
+- CSV column-name preservation — PASS
+
+### Channel extraction
+
+- Single-channel extraction — PASS
+- Multiple-channel extraction — PASS
+
+### Error handling
+
+- Missing-channel error handling — PASS
+- Missing-file error handling — PASS
+
+Test execution: 6 tests run, 6 passed, 0 failed.
+
+Overall: FUNCTIONALLY VALIDATED
+
+Scope: The tested CSV reader functions passed their unit tests using synthetic CSV data. Empty or malformed CSV handling, large recordings, actual I24 CSV compatibility, sampling-rate and timestamp interpretation, and physical EMG1/EMG2 channel mapping have not been validated by this test report.

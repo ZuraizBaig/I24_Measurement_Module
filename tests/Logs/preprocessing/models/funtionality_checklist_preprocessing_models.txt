@@ -1,0 +1,19 @@
+I24 EMG PREPROCESSING — MODELS TESTS
+Status: FUNCTIONALLY VALIDATED
+FilterConfig
+- Default configuration — PASS
+- Custom configuration — PASS
+EnvelopeConfig
+- Default configuration — PASS
+- Custom configuration — PASS
+PreprocessingResult
+- Signal preservation — PASS
+- Sample count calculation — PASS
+- Duration calculation — PASS
+- Channel, stages, and metadata storage — PASS
+- Empty signal rejection — PASS
+- Multidimensional signal rejection — PASS
+- Invalid sampling rate rejection — PASS
+Test execution: 11 tests run, 11 passed, 0 failed.
+Overall: FUNCTIONALLY VALIDATED
+Scope: The configuration models and preprocessing result data model passed all 11 unit tests. This validates the tested defaults, custom configurations, properties, metadata storage, and input validation. It does not validate real I24 recordings, hardware acquisition, physical EMG1/EMG2 channel mapping, or end-to-end performance.

@@ -1,0 +1,32 @@
+I24 EMG TOOLS — RECORD()
+Status: FUNCTIONALLY VALIDATED
+
+I24 hardware connection       PASS
+Dyscom initialization         PASS
+I24 acquisition start         PASS
+
+record("EMG1")                PASS
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG2 excluded: PASS
+
+record("EMG2")                PASS
+    Time samples: 4000
+    EMG2 samples: 4000
+    EMG1 excluded: PASS
+
+record("both")                PASS
+    Time samples: 4000
+    EMG1 samples: 4000
+    EMG2 samples: 4000
+
+Channel selection              PASS
+Data acquisition               PASS
+Returned data structure        PASS
+4000 Hz / 1 second             PASS
+
+Acquisition stop               PASS
+Measurement power OFF          PASS
+Hardware cleanup               PASS
+
+Overall: FUNCTIONALLY VALIDATED

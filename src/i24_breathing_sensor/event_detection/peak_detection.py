@@ -1,4 +1,3 @@
-
 """
 Positive peak and negative trough detection.
 
