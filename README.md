@@ -92,35 +92,63 @@ The I24 Respiration Sensor Module provides functionalities for acquiring and ana
 
 ---
 
-## Repository Structure
+## Project Structure
 
 ```text
-I24_Measurement_Modules/
+I24_Measurement_Module/
 │
-├── I24_EMG_Module/
-│   ├── src/
-│   │   └── i24_emg/
-│   ├── tests/
-│   ├── examples/
-│   ├── README.md
-│   └── pyproject.toml
+├── src/
+│   ├── i24_emg/
+│   │   ├── acquisition/
+│   │   ├── analysis/
+│   │   ├── emg_tools/
+│   │   └── preprocessing/
+│   │
+│   ├── i24_breathing_sensor/
+│   │   ├── acquisition/
+│   │   ├── event_detection/
+│   │   └── feature_extraction/
+│   │
+│   └── utils/
+│       └── serial_communication.py
 │
-├── I24_Respiration_Sensor/
-│   ├── src/
-│   │   └── i24_breathing_sensor/
-│   ├── tests/
-│   ├── examples/
-│   ├── README.md
-│   └── pyproject.toml
+├── tests/
+│   ├── acquisition/
+│   ├── analysis/
+│   ├── emg_tools/
+│   ├── preprocessing/
+│   └── Logs/
 │
+├── examples/
+│   ├── example_breathing_acquisition.py
+│   ├── example_breathing_event_detection.py
+│   ├── example_breathing_feature_extraction.py
+│   ├── example_DWT_analysis.py
+│   ├── example_frequency_domain_visualizations.py
+│   ├── example_i24_acquisition_to_csv.py
+│   ├── example_preprocess_csv.py
+│   └── example_simplest_preprocess_pipeline.py
+│
+├── data/
+├── output/
+│   ├── acquisitions/
+│   ├── dwt_analysis/
+│   ├── dwt_preprocessed/
+│   └── preprocessed/
+│
+├── preprocessing_example_results/
+├── test_output/
+├── docs/
+│   └── development_log.md
+│
+├── .gitignore
+├── pyproject.toml
 ├── README.md
-├── LICENSE
-└── .gitignore
+└── LICENSE
 ```
 
-Each module maintains its own source code, dependencies, installation configuration, and technical documentation.
 
----
+
 
 ## Requirements
 
