@@ -2,33 +2,51 @@
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
-
 [project]
 name = "i24-measurement-module"
 version = "0.1.0"
-description = "Python libraries for acquisition and processing of EMG and respiratory signals using the HASOMED I24 system"
+description = "Python software for acquisition, streaming, and processing of EMG and respiratory signals using the HASOMED I24 measurement system."
 readme = "README.md"
 requires-python = ">=3.10"
 
+authors = [
+    { name = "Zuraiz Baig" }
+]
+
+license = "MIT"
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+
 dependencies = [
-    "numpy",
-    "scipy",
+    "numpy>=1.24",
+    "scipy>=1.10",
     "matplotlib",
     "pandas",
     "science-mode-4>=0.0.23",
 ]
 
-
 [project.optional-dependencies]
 dev = [
-    "pytest",
-    "pytest-asyncio",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "build",
+    "twine",
 ]
-
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -36,3 +54,8 @@ include = [
     "i24_emg*",
     "i24_breathing_sensor*",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = ["-ra"]
