@@ -1,230 +1,118 @@
-# I24 Measurement Modules
+# I24 Measurement Module
 
-*A collection of Python-based libraries for biomedical signal acquisition, processing, feature extraction, and analysis using the I24 measurement platform.*
+[![PyPI version](https://img.shields.io/pypi/v/i24-measurement-module)](https://pypi.org/project/i24-measurement-module/)
+[![Python versions](https://img.shields.io/pypi/pyversions/i24-measurement-module)](https://pypi.org/project/i24-measurement-module/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
----
+A Python package for acquisition, streaming, processing, feature extraction, and analysis of EMG and respiratory signals using the HASOMED I24 measurement system.
+
+**Current PyPI release:** `0.1.0`
 
 ## Overview
 
-The **I24 Measurement Modules** project provides a collection of modular Python libraries designed to acquire, process, and analyse physiological signals through the I24 measurement platform.
+The distribution provides two importable Python packages:
 
-The project currently consists of two independent modules:
+1. **`i24_emg`** — EMG acquisition, preprocessing, feature extraction, and analysis.
+2. **`i24_breathing_sensor`** — respiratory signal acquisition, event detection, cycle segmentation, and feature extraction.
 
-1. **I24 EMG Module** – A library for electromyography (EMG) signal acquisition, preprocessing, feature extraction, and analysis.
-2. **I24 Respiration Sensor Module** – A library for respiratory signal acquisition, event detection, and feature extraction.
+The modules separate device acquisition from downstream signal processing and analysis. Hardware-dependent acquisition requires compatible I24 equipment and the ScienceMode4 communication library.
 
-Both modules follow a modular software architecture, separating signal acquisition from subsequent processing and analysis functionalities.
+## Installation
 
-The goal is to provide reusable, maintainable, and extensible software components for biomedical measurement applications.
+Install the published release from PyPI:
 
-For detailed technical documentation, installation instructions, API information, and practical usage examples, please refer to the individual README files of each module.
+```bash
+python -m pip install i24-measurement-module
+```
 
----
+Or install a specific version:
 
-## Modules
+```bash
+python -m pip install i24-measurement-module==0.1.0
+```
 
-### 1. I24 EMG Module
+## Quick start
 
-The I24 EMG Module provides functionalities for acquiring, preprocessing, extracting features from, and analysing electromyography signals using the I24 measurement platform.
+Import the packages:
 
-**Main components:**
+```python
+import i24_emg
+import i24_breathing_sensor
+```
 
-- **Acquisition**
-  - EMG signal acquisition
-  - Hardware communication through ScienceMode4
-  - Channel configuration and management
-  - Frame-based signal acquisition
+For acquisition examples, configuration details, and API guidance, see the module documentation in this repository:
 
-- **Preprocessing**
-  - Signal filtering
-  - Digital signal preprocessing
-  - Configurable processing pipelines
-  - CSV-based signal loading
+- [I24 EMG documentation](src/i24_emg/readme_for_i24_emg.txt)
+- [I24 breathing sensor documentation](src/i24_breathing_sensor/readmefori24_breathing_sensor.txt)
 
-- **Feature Extraction**
-  - Extraction of EMG signal features
-  - Time-domain and frequency-domain feature analysis
-  - Feature-based signal representation
+The repository's `examples/` directory also contains example workflows.
 
-- **Analysis**
-  - EMG signal analysis
-  - Analysis of extracted signal features
-  - EMG-specific analytical utilities
+## Package contents
 
-- **EMG Tools**
-  - EMG-specific signal processing and analysis utilities
-
-### 2. I24 Respiration Sensor Module
-
-The I24 Respiration Sensor Module provides functionalities for acquiring and analysing respiratory signals using the I24 measurement platform.
-
-**Main components:**
-
-- **Acquisition**
-  - Respiratory signal acquisition
-  - Sensor channel configuration
-  - Signal recording and data handling
-
-- **Event Detection**
-  - Respiratory peak and trough detection
-  - Respiratory cycle segmentation
-  - Respiratory cycle validation
-  - Identification of respiratory waveform phases
-
-- **Feature Extraction**
-
-  **Time-domain features**
-  - Respiratory rate
-  - Inhalation and exhalation duration
-  - Inspiratory-to-expiratory (I:E) ratio
-  - Inter-breath interval
-  - Respiratory cycle duration
-  - Inspiratory duty cycle
-  - Respiratory pause candidates
-
-  **Frequency-domain features**
-  - Dominant respiratory frequency
-  - Respiratory power using Welch's PSD
-  - Spectral centroid
-  - Spectral band power
-  - Spectral entropy
-  - Time-varying respiratory frequency using STFT
-
----
-
-## Project Structure
+The PyPI distribution includes these packages:
 
 ```text
-I24_Measurement_Module/
-│
-├── src/
-│   ├── i24_emg/
-│   │   ├── acquisition/
-│   │   ├── analysis/
-│   │   ├── emg_tools/
-│   │   └── preprocessing/
-│   │
-│   ├── i24_breathing_sensor/
-│   │   ├── acquisition/
-│   │   ├── event_detection/
-│   │   └── feature_extraction/
-│   │
-│   └── utils/
-│       └── serial_communication.py
-│
-├── tests/
+src/
+├── i24_emg/
 │   ├── acquisition/
 │   ├── analysis/
 │   ├── emg_tools/
-│   ├── preprocessing/
-│   └── Logs/
-│
-├── examples/
-│   ├── example_breathing_acquisition.py
-│   ├── example_breathing_event_detection.py
-│   ├── example_breathing_feature_extraction.py
-│   ├── example_DWT_analysis.py
-│   ├── example_frequency_domain_visualizations.py
-│   ├── example_i24_acquisition_to_csv.py
-│   ├── example_preprocess_csv.py
-│   └── example_simplest_preprocess_pipeline.py
-│
-├── data/
-├── output/
-│   ├── acquisitions/
-│   ├── dwt_analysis/
-│   ├── dwt_preprocessed/
-│   └── preprocessed/
-│
-├── preprocessing_example_results/
-├── test_output/
-├── docs/
-│   └── development_log.md
-│
-├── .gitignore
-├── pyproject.toml
-├── README.md
-└── LICENSE
+│   └── preprocessing/
+└── i24_breathing_sensor/
+    ├── acquisition/
+    ├── event_detection/
+    └── feature_extraction/
 ```
 
-
-
+Development tests, example scripts, measurement data, generated output, and repository-only utilities are not included in the published wheel.
 
 ## Requirements
 
-- Python 3.10 or newer, subject to individual module requirements.
-- Compatible I24 measurement hardware for hardware-dependent acquisition.
-- ScienceMode4 Python library for communication with the I24 measurement platform.
+- Python 3.10 or newer.
+- NumPy, SciPy, Matplotlib, and pandas.
+- ScienceMode4 Python library (`science-mode-4>=0.0.23`) for I24 communication.
 
-Additional dependencies are defined separately within each module.
+Dependencies are installed automatically by pip. Physical I24 hardware is required for hardware-dependent acquisition; importing the packages alone does not require starting a measurement.
 
----
-
-## Installation
+## Development
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/I24_Measurement_Modules.git
-
-cd I24_Measurement_Modules
+git clone https://github.com/ZuraizBaig/I24_Measurement_Module.git
+cd I24_Measurement_Module
 ```
 
-Install the desired module independently.
-
-**I24 EMG Module:**
+Create and activate a virtual environment, then install the development dependencies:
 
 ```bash
-pip install -e ./I24_EMG_Module
+python -m venv .venv
 ```
 
-**I24 Respiration Sensor Module:**
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+Run the test suite:
 
 ```bash
-pip install -e ./I24_Respiration_Sensor
+python -m pytest
 ```
-
-For detailed installation instructions and usage examples, refer to the README file of the respective module.
-
----
-
-## Usage
-
-Both modules are designed to be integrated into Python applications and biomedical measurement workflows.
-
-Their functionalities are accessible through their respective Python packages.
-
-The I24 EMG Module supports EMG acquisition, preprocessing, feature extraction, and analysis, while the I24 Respiration Sensor Module provides respiratory acquisition, event detection, and feature extraction.
-
-For detailed API documentation, configuration options, and practical examples, please refer to the individual module documentation.
-
----
-
-## Development Philosophy
-
-The I24 Measurement Modules follow these software development principles:
-
-- **Modularity:** Independent components for acquisition, processing, and analysis.
-- **Reusability:** Functionalities designed for integration into different applications.
-- **Maintainability:** Clear separation of responsibilities and structured source code.
-- **Extensibility:** Architecture designed to accommodate additional measurement modules and signal-processing functionalities.
-- **Consistency:** A common software approach across different physiological measurement applications.
-
----
-
-## Future Development
-
-The repository is intended to serve as a foundation for additional I24-based measurement and signal-processing modules.
-
-Future extensions may include additional physiological sensors, advanced signal-processing algorithms, feature extraction methods, and further analysis capabilities.
-
----
 
 ## License
 
-See the [LICENSE](LICENSE) file for licensing and usage conditions.
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
+
+## Links
+
+- [PyPI project page](https://pypi.org/project/i24-measurement-module/)
+- [GitHub repository](https://github.com/ZuraizBaig/I24_Measurement_Module)
 
 ---
 
-*I24 Measurement Modules*  
-*Biomedical Signal Acquisition, Processing, Feature Extraction, and Analysis with Python*
+**I24 Measurement Module**  
+Biomedical signal acquisition, processing, feature extraction, and analysis with Python.  
+Developed by **Zuraiz Baig** for the HASOMED I24 measurement platform.
